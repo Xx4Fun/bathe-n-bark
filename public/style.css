@@ -375,46 +375,10 @@ select.form-input {
     cursor: pointer;
 }
 
-.gallery-item::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(212, 165, 116, 0.4) 0%, rgba(139, 115, 85, 0.4) 100%);
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-.gallery-item:hover::before {
-    opacity: 1;
-}
-
 .gallery-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.gallery-item:hover .gallery-image {
-    transform: scale(1.1);
-}
-
-.gallery-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
-    padding: 20px;
-    color: white;
-    transform: translateY(100%);
-    transition: transform 0.4s ease;
-    z-index: 2;
-}
-
-.gallery-item:hover .gallery-overlay {
-    transform: translateY(0);
 }
 
 .hidden-item {
