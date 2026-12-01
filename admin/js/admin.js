@@ -477,10 +477,42 @@ async function updateStatus(id, newStatus) {
         return;
     }
 
+    const targetAppointment = allAppointments.find(item => item.id === id);
     allAppointments = allAppointments.map(item => item.id === id ? { ...item, status: newStatus } : item);
     updateKpis();
     renderAppointments();
-    showToast(`Appointment marked as ${newStatus}.`);
+
+    const emailStatuses = ['confirmed', 'cancelled', 'completed'];
+    if (emailStatuses.includes(newStatus) && targetAppointment?.customer_email) {
+        const sent = await sendBookingStatusEmail(targetAppointment, newStatus);
+        showToast(sent
+            ? `Appointment marked as ${newStatus} and email sent.`
+            : `Appointment marked as ${newStatus}, but email failed to send.`
+        );
+    } else {
+        showToast(`Appointment marked as ${newStatus}.`);
+    }
+}
+
+async function sendBookingStatusEmail(appointment, status) {
+    try {
+        const { data: { session } } = await window.supabaseClient.auth.getSession();
+        const token = session?.access_token;
+        if (!token) return false;
+
+        const res = await fetch('/api/send-booking-email', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ appointment, status })
+        });
+        return res.ok;
+    } catch (err) {
+        console.error('Email notification error:', err);
+        return false;
+    }
 }
 
 function openNotesModal(id) {
