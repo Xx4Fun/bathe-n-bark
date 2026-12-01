@@ -125,7 +125,7 @@ logoutBtn.addEventListener('click', async () => {
 async function loadAppointments() {
     appointmentsLoading.classList.remove('hidden');
     appointmentsEmpty.classList.add('hidden');
-    desktopTableWrap.classList.add('hidden');
+    desktopTableWrap.classList.remove('md:block');
     mobileCardsWrap.classList.add('hidden');
 
     const { data, error } = await window.supabaseClient
@@ -237,14 +237,14 @@ function renderAppointments() {
 
     if (filtered.length === 0) {
         appointmentsEmpty.classList.remove('hidden');
-        desktopTableWrap.classList.add('hidden');
+        desktopTableWrap.classList.remove('md:block');
         mobileCardsWrap.classList.add('hidden');
         if (swipeHint) swipeHint.classList.add('hidden');
         return;
     }
 
     appointmentsEmpty.classList.add('hidden');
-    desktopTableWrap.classList.remove('hidden');
+    desktopTableWrap.classList.add('md:block');
     mobileCardsWrap.classList.remove('hidden');
     if (swipeHint) swipeHint.classList.remove('hidden');
 
