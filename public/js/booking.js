@@ -1,90 +1,9 @@
-// Shared booking form handler & date-based slot availability for all public pages
-const TIME_SLOTS = [
-    { value: '9am', label: '9:00 AM' },
-    { value: '10am', label: '10:00 AM' },
-    { value: '11am', label: '11:00 AM' },
-    { value: '2pm', label: '2:00 PM' },
-    { value: '3pm', label: '3:00 PM' },
-    { value: '4pm', label: '4:00 PM' }
-];
-
-function resetTimeSlotSelect(selectEl, placeholderText = 'Select a date first', disabled = true) {
-    if (!selectEl) return;
-    selectEl.innerHTML = `<option value="">${placeholderText}</option>`;
-    selectEl.disabled = disabled;
-}
-
-function renderTimeSlotOptions(selectEl, bookedSet) {
-    if (!selectEl) return;
-    const previousValue = selectEl.value;
-    selectEl.disabled = false;
-    selectEl.innerHTML = '<option value="">Select Time Slot</option>';
-
-    TIME_SLOTS.forEach(slot => {
-        const isBooked = bookedSet.has(slot.value);
-        const option = document.createElement('option');
-        option.value = slot.value;
-        option.disabled = isBooked;
-        option.textContent = isBooked ? `${slot.label} (Booked)` : slot.label;
-        selectEl.appendChild(option);
-    });
-
-    if (previousValue && !bookedSet.has(previousValue)) {
-        selectEl.value = previousValue;
-    } else {
-        selectEl.value = '';
-    }
-}
-
-async function refreshSlotAvailability(form) {
-    const dateInput = form.querySelector('input[name="appointment_date"]');
-    const slotSelect = form.querySelector('select[name="time_slot"]');
-    if (!dateInput || !slotSelect) return;
-
-    const selectedDate = dateInput.value;
-    if (!selectedDate) {
-        resetTimeSlotSelect(slotSelect, 'Select a date first', true);
-        return;
-    }
-
-    if (!window.supabaseClient) {
-        renderTimeSlotOptions(slotSelect, new Set());
-        return;
-    }
-
-    resetTimeSlotSelect(slotSelect, 'Checking availability...', true);
-
-    try {
-        const { data, error } = await window.supabaseClient
-            .rpc('get_booked_slots', { p_date: selectedDate });
-
-        if (error) throw error;
-
-        const bookedSet = new Set((data || []).map(row => row.time_slot));
-        renderTimeSlotOptions(slotSelect, bookedSet);
-    } catch (err) {
-        console.error('Error checking slot availability:', err);
-        renderTimeSlotOptions(slotSelect, new Set());
-    }
-}
-
+// Shared booking form handler for all public pages
 document.addEventListener('DOMContentLoaded', () => {
+    const dateInputs = document.querySelectorAll('#bookingForm input[type="date"]');
     const today = new Date().toISOString().split('T')[0];
-    document.querySelectorAll('#bookingForm').forEach(form => {
-        const dateInput = form.querySelector('input[name="appointment_date"]');
-        const slotSelect = form.querySelector('select[name="time_slot"]');
-
-        if (slotSelect) {
-            resetTimeSlotSelect(slotSelect, 'Select a date first', true);
-        }
-
-        if (dateInput) {
-            dateInput.setAttribute('min', today);
-            dateInput.addEventListener('change', () => {
-                clearBookingError(form);
-                refreshSlotAvailability(form);
-            });
-        }
+    dateInputs.forEach(input => {
+        input.setAttribute('min', today);
     });
 });
 
@@ -152,9 +71,6 @@ async function handleBooking(event) {
             closeBookingModal();
         }
         form.reset();
-        const slotSelect = form.querySelector('select[name="time_slot"]');
-        resetTimeSlotSelect(slotSelect, 'Select a date first', true);
-
         const successModal = document.getElementById('successModal');
         if (successModal) {
             successModal.classList.remove('hidden');
@@ -162,12 +78,7 @@ async function handleBooking(event) {
         }
     } catch (err) {
         console.error('Booking submission error:', err);
-        if (err && err.code === '23505') {
-            showBookingError(form, 'Sorry, that time slot was just booked! Please select another available time.');
-            refreshSlotAvailability(form);
-        } else {
-            showBookingError(form, 'Could not submit your booking. Please check your details and try again.');
-        }
+        showBookingError(form, 'Could not submit your booking. Please check your details and try again.');
     } finally {
         if (submitBtn) {
             submitBtn.disabled = false;
