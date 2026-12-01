@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - BATHE Ń BARK Pet Grooming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #D4A574;
+            --secondary: #8B7355;
+            --light-bg: #FBF8F3;
+            --accent: #E8D4C4;
+            --text-dark: #3D2817;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            backdrop-filter: blur(10px);
+            background: rgba(251, 248, 243, 0.8);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s;
+            border-radius: 3px;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 165, 116, 0.4);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 2px;
+        }
+
+        /* Filter Buttons */
+        .filter-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.3);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.2);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.4) 0%, rgba(139, 115, 85, 0.4) 100%);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+            padding: 20px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.4s;
+            z-index: 2;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .gallery-category {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Modal Styles */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s;
+        }
+
+        .lightbox.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .lightbox-content {
+            max-width: 80%;
+            max-height: 80%;
+            position: relative;
+        }
+
+        .lightbox-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-grid {
+            display: grid;
+            /* This makes it 1 column on mobile, 2 on tablet, and 3-4 on desktop */
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+            /* This keeps every image a perfect square */
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* This crops the image to fit the square without squishing it */
+            transition: transform 0.5s ease;
+        }
+
+        /* Hover effects to maintain the UI feel */
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            padding: 20px;
+            transition: color 0.3s;
+            z-index: 1001;
+        }
+
+        .lightbox-nav:hover {
+            color: var(--primary);
+        }
+
+        .lightbox-prev {
+            left: -80px;
+        }
+
+        .lightbox-next {
+            right: -80px;
+        }
+
+        /* Hidden class */
+        .hidden-item {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-spa text-2xl" style="color: var(--primary);"></i>
+                    <span class="text-xl font-bold gradient-text">BATHE Ń BARK</span>
+                </div>
+
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl" style="color: var(--primary);">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <button onclick="openBookingModal()" class="btn-primary">Book Now</button>
+                </div>
+            </div>
+
+            <div id="mobileMenu" class="hidden lg:hidden pb-4">
+                <a href="index.html" class="block py-2 nav-link">Home</a>
+                <a href="about.html" class="block py-2 nav-link">About</a>
+                <a href="services.html" class="block py-2 nav-link">Services</a>
+                <a href="gallery.html" class="block py-2 nav-link">Gallery</a>
+                <a href="contact.html" class="block py-2 nav-link">Contact</a>
+                <button onclick="openBookingModal()" class="btn-primary w-full mt-4">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-yellow-50 to-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                Our <span class="gradient-text">Grooming Gallery</span>
+            </h1>
+            <p class="text-xl text-gray-600">
+                Showcase of beautifully groomed pets and happy transformations
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Filter Buttons -->
+            <div class="text-center mb-12">
+                <h2 class="text-2xl font-bold mb-6">Filter by Category</h2>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button class="filter-btn active" onclick="filterGallery('all')">
+                        <i class="fas fa-images mr-2"></i>All
+                    </button>
+                    <button class="filter-btn" onclick="filterGallery('dogs')">
+                        <i class="fas fa-dog mr-2"></i>Dogs
+                    </button>
+                    <button class="filter-btn" onclick="filterGallery('cats')">
+                        <i class="fas fa-cat mr-2"></i>Cats
+                    </button>
+                    <button class="filter-btn" onclick="filterGallery('before-after')">
+                        <i class="fas fa-arrows-alt-h mr-2"></i>Furbaby & FurParent
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+
+                <!-- DOGS (4 Items) -->
+                <div class="gallery-item dogs" onclick="openLightbox(this)">
+                    <img src="../images/641411692_942372974982802_4247492512382770344_n.jpg" alt="Dog 1"
+                        class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item dogs" onclick="openLightbox(this)">
+                    <img src="../images/653859841_959099693310130_6164885709043986874_n.jpg" alt="Dog 2"
+                        class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item dogs" onclick="openLightbox(this)">
+                    <img src="../images/658164556_970957255457707_2983283282848845073_n.jpg" alt="Dog 3"
+                        class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item dogs" onclick="openLightbox(this)">
+                    <img src="../images/658911610_970957248791041_4028469830024736628_n.jpg" alt="Dog 4"
+                        class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item dogs" onclick="openLightbox(this)">
+                    <img src="../images/671413288_980466554506777_8321835940624246690_n.jpg" alt="Dog 4"
+                        class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item dogs" onclick="openLightbox(this)">
+                    <img src="../images/673983567_1254290726892651_5706994524326648235_n.png" alt="Dog 4"
+                        class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item dogs" onclick="openLightbox(this)">
+                    <img src="../images/679020588_987399110480188_2337013341635589970_n.jpg" alt="Dog 4"
+                        class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item dogs" onclick="openLightbox(this)">
+                    <img src="../images/679091388_987399213813511_3822364655120112280_n.jpg" alt="Dog 4"
+                        class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item dogs" onclick="openLightbox(this)">
+                    <img src="../images/680119168_987599537126812_7068134280134196142_n.jpg" alt="Dog 4"
+                        class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+
+                <!-- CATS (4 Items) -->
+                <div class="gallery-item cats" onclick="openLightbox(this)">
+                    <img src="../images/Cat1.jpg" alt="Cat 1" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item cats" onclick="openLightbox(this)">
+                    <img src="../images/Cat2.jpg" alt="Cat 2" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item cats" onclick="openLightbox(this)">
+                    <img src="../images/Cat3.jpg" alt="Cat 3" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item cats" onclick="openLightbox(this)">
+                    <img src="../images/Cat4.jpg" alt="Cat 4" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item cats" onclick="openLightbox(this)">
+                    <img src="../images/Cat5.jpg" alt="Cat 4" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item cats" onclick="openLightbox(this)">
+                    <img src="../images/Cat6.jpg" alt="Cat 4" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item cats" onclick="openLightbox(this)">
+                    <img src="../images/Cat7.jpg" alt="Cat 4" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item cats" onclick="openLightbox(this)">
+                    <img src="../images/Cat8.jpg" alt="Cat 4" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+
+                <!-- BEFORE & AFTER (4 Items) -->
+                <div class="gallery-item before-after" onclick="openLightbox(this)">
+                    <img src="../images/fp1.jpg" alt="B&A 1" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item before-after" onclick="openLightbox(this)">
+                    <img src="../images/fp2.jpg" alt="B&A 2" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item before-after" onclick="openLightbox(this)">
+                    <img src="../images/fp3.jpg" alt="B&A 3" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item before-after" onclick="openLightbox(this)">
+                    <img src="../images/fp4.jpg" alt="B&A 4" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item before-after" onclick="openLightbox(this)">
+                    <img src="../images/fp5.jpg" alt="B&A 1" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item before-after" onclick="openLightbox(this)">
+                    <img src="../images/fp6.jpg" alt="B&A 1" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item before-after" onclick="openLightbox(this)">
+                    <img src="../images/fp7.jpg" alt="B&A 1" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+                <div class="gallery-item before-after" onclick="openLightbox(this)">
+                    <img src="../images/fp8.jpg" alt="B&A 1" class="gallery-image">
+                    <div class="gallery-overlay">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-orange-100 to-yellow-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Pamper Your Pet?</h2>
+            <p class="text-xl text-gray-700 mb-8">
+                Schedule an appointment with our expert groomers today and give your furry friend the care they deserve.
+            </p>
+            <button onclick="openBookingModal()" class="btn-primary inline-block">
+                <i class="fas fa-calendar-check mr-2"></i> Book Your Appointment
+            </button>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden flex items-center justify-center"
+        style="background-color: rgba(0, 0, 0, 0.5);">
+        <div
+            style="background: var(--light-bg); padding: 40px; border-radius: 20px; width: 90%; max-width: 500px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);">
+            <span class="close-btn float-right text-2xl font-bold cursor-pointer" onclick="closeBookingModal()">×</span>
+            <h2 class="text-3xl font-bold mb-6 gradient-text">Book Your Pet's Appointment</h2>
+
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <input type="text" name="customer_name"
+                    class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    placeholder="Your Name" required="">
+                <input type="email" name="customer_email"
+                    class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    placeholder="Email Address" required="">
+                <input type="tel" name="customer_phone"
+                    class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    placeholder="Phone Number" required="">
+                <input type="text" name="pet_name"
+                    class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    placeholder="Pet Name" required="">
+
+                <select name="pet_type"
+                    class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    required="">
+                    <option value="">Select Pet Type</option>
+                    <option value="dog">Dog</option>
+                    <option value="cat">Cat</option>
+                </select>
+
+                <select name="service"
+                    class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    required="">
+                    <option value="">Select Service</option>
+                    <option value="grooming">Pet Grooming</option>
+                    <option value="foods">Pet Foods & Accessories</option>
+                    <option value="transport">Pet Transport Services (Pick Up - Grooming - Drop Off)</option>
+                    <option value="cakes">Dog Cakes</option>
+                    <option value="stud">Stud & Shooter Services</option>
+                    <option value="boarding">Pet Hotel & Boarding</option>
+                </select>
+
+                <input type="date" name="appointment_date"
+                    class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    required="">
+
+                <select name="time_slot"
+                    class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    required="">
+                    <option value="">Select Time Slot</option>
+                    <option value="9am">9:00 AM</option>
+                    <option value="10am">10:00 AM</option>
+                    <option value="11am">11:00 AM</option>
+                    <option value="2pm">2:00 PM</option>
+                    <option value="3pm">3:00 PM</option>
+                    <option value="4pm">4:00 PM</option>
+                </select>
+
+                <button type="submit" class="btn-primary w-full">
+                    <i class="fas fa-check mr-2"></i> Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden flex items-center justify-center"
+        style="background-color: rgba(0, 0, 0, 0.5);">
+        <div
+            style="background: var(--light-bg); padding: 40px; border-radius: 20px; width: 90%; max-width: 500px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); text-align: center;">
+            <span class="close-btn float-right text-2xl font-bold cursor-pointer"
+                onclick="closeSuccessModal()">&times;</span>
+            <div class="text-6xl mb-6">✨</div>
+            <h2 class="text-3xl font-bold mb-4 gradient-text">Booking Confirmed!</h2>
+            <p class="text-gray-600 mb-6">Your appointment has been successfully scheduled. We'll send you a
+                confirmation email shortly.</p>
+            <button onclick="closeSuccessModal()" class="btn-primary">
+                <i class="fas fa-home mr-2"></i> Back to Gallery
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">BATHE Ń BARK</h3>
+                    <p class="text-gray-400">Premium pet grooming services with love and care.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Hours</h4>
+                    <p class="text-gray-400 text-sm">Mon-Fri: 9:00 AM - 6:00 PM</p>
+                    <p class="text-gray-400 text-sm">Sat: 10:00 AM - 5:00 PM</p>
+                    <p class="text-gray-400 text-sm">Sun: Closed</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i
+                                class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-gray-700 mb-8">
+
+            <div class="text-center text-gray-400 text-sm">
+                <p>&copy; 2024 BATHE Ń BARK Pet Grooming Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/booking.js"></script>
+    <script>
+        // Mobile Menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Gallery Filter
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.classList.remove('hidden-item');
+                } else {
+                    item.classList.add('hidden-item');
+                }
+            });
+        }
+
+        // Lightbox
+        let currentImageIndex = 0;
+        const allImages = [];
+
+        function openLightbox(element) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+
+            // Get all visible images
+            const visibleImages = Array.from(document.querySelectorAll('.gallery-item:not(.hidden-item)'));
+            currentImageIndex = visibleImages.indexOf(element);
+
+            // Get the SVG content
+            const svg = element.querySelector('svg');
+            lightboxImage.innerHTML = svg.innerHTML;
+
+            lightbox.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function previousImage() {
+            const visibleImages = Array.from(document.querySelectorAll('.gallery-item:not(.hidden-item)'));
+            currentImageIndex = (currentImageIndex - 1 + visibleImages.length) % visibleImages.length;
+            const svg = visibleImages[currentImageIndex].querySelector('svg');
+            document.getElementById('lightboxImage').innerHTML = svg.innerHTML;
+        }
+
+        function nextImage() {
+            const visibleImages = Array.from(document.querySelectorAll('.gallery-item:not(.hidden-item)'));
+            currentImageIndex = (currentImageIndex + 1) % visibleImages.length;
+            const svg = visibleImages[currentImageIndex].querySelector('svg');
+            document.getElementById('lightboxImage').innerHTML = svg.innerHTML;
+        }
+
+        // Close lightbox on outside click
+        document.getElementById('lightbox').addEventListener('click', function (e) {
+            if (e.target.id === 'lightbox') {
+                closeLightbox();
+            }
+        });
+
+        // Booking Modal
+        function openBookingModal() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.addEventListener('click', function (event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) closeBookingModal();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - BATHE Ń BARK Pet Grooming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #D4A574;
+            --secondary: #8B7355;
+            --light-bg: #FBF8F3;
+            --accent: #E8D4C4;
+            --text-dark: #3D2817;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            backdrop-filter: blur(10px);
+            background: rgba(251, 248, 243, 0.8);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s;
+            border-radius: 3px;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 165, 116, 0.4);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 2px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 15px 0 20px 0;
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            background: white;
+            color: var(--text-dark);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 165, 116, 0.1);
+            border-radius: 50%;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary);
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* This ensures the map is responsive on all screens */
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Small adjustment for mobile heights */
+        @media (max-width: 640px) {
+            .map-wrapper iframe {
+                height: 300px;
+            }
+        }
+
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Small adjustment for mobile heights */
+        @media (max-width: 640px) {
+            .map-wrapper iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-spa text-2xl" style="color: var(--primary);"></i>
+                    <span class="text-xl font-bold gradient-text">BATHE Ń BARK</span>
+                </div>
+
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl" style="color: var(--primary);">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <button onclick="openBookingModal()" class="btn-primary">Book Now</button>
+                </div>
+            </div>
+
+            <div id="mobileMenu" class="hidden lg:hidden pb-4">
+                <a href="index.html" class="block py-2 nav-link">Home</a>
+                <a href="about.html" class="block py-2 nav-link">About</a>
+                <a href="services.html" class="block py-2 nav-link">Services</a>
+                <a href="gallery.html" class="block py-2 nav-link">Gallery</a>
+                <a href="contact.html" class="block py-2 nav-link">Contact</a>
+                <button onclick="openBookingModal()" class="btn-primary w-full mt-4">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-yellow-50 to-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                Get In <span class="gradient-text">Touch</span>
+            </h1>
+            <p class="text-xl text-gray-600">
+                Have questions? We'd love to hear from you. Contact us anytime!
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Information Cards -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- Phone Card -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Call Us</h3>
+                    <p class="text-gray-600 mb-3">Reach out to schedule an appointment</p>
+                    <a href="tel:+1234567890" class="text-lg font-bold" style="color: var(--primary);">
+                       0995 076 6449
+                    </a>
+                    <p class="text-sm text-gray-500 mt-3">Mon-Sat: 9:00 AM - 6:00 PM</p>
+                </div>
+
+                <!-- Email Card -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Email Us</h3>
+                    <p class="text-gray-600 mb-3">We respond within 24 hours</p>
+                    <a href="mailto:hello@bathenbarK.com" class="text-lg font-bold" style="color: var(--primary);">
+                        macariocyj@gmail.com
+                    </a>
+                    <p class="text-sm text-gray-500 mt-3">Available 7 days a week</p>
+                </div>
+
+                <!-- Location Card -->
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Location</h3>
+                    <p class="text-gray-600 mb-3">Find us at our salon</p>
+                    <p class="text-lg font-bold" style="color: var(--primary);">
+                       Salumbides Variety <br>
+                       San Jose de Buenavista, Antique
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Contact Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div>
+                    <h2 class="text-4xl font-bold mb-8">Send Us a Message</h2>
+
+                    <div id="successMessage" class="success-message">
+                        <i class="fas fa-check-circle mr-2"></i> Message sent successfully! We'll get back to you soon.
+                    </div>
+
+                    <form id="contactForm" onsubmit="handleContactForm(event)">
+                        <input type="text" class="form-input" placeholder="Your Name" required>
+                        <input type="email" class="form-input" placeholder="Email Address" required>
+                        <input type="tel" class="form-input" placeholder="Phone Number">
+
+                        <select class="form-input" required>
+                            <option value="">Select Subject</option>
+                            <option value="booking">Booking Inquiry</option>
+                            <option value="services">Service Question</option>                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+
+                        <textarea class="form-input" placeholder="Your Message" rows="6" required></textarea>
+
+                        <button type="submit" class="btn-primary w-full">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Business Info & Hours -->
+                <div>
+                    <h2 class="text-4xl font-bold mb-8">Business Information</h2>
+
+                    <!-- Hours -->
+                    <div class="mb-12">
+                        <h3 class="text-2xl font-bold mb-6">Business Hours</h3>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold">Monday - Saturday</p>
+                                <p class="text-gray-600">8:00 AM - 7:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold">Sunday</p>
+                                <p class="text-gray-600">9:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Info -->
+                    <div class="mb-12">
+                        <h3 class="text-2xl font-bold mb-6">Quick Info</h3>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold">Walk-ins Welcome</p>
+                                <p class="text-gray-600">Subject to availability</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold">Payment Methods</p>
+                                <p class="text-gray-600">Cash, Card, Online Payment</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="flex flex-col items-start">
+                        <h3 class="text-2xl font-bold mb-6">Follow Us</h3>
+                        <!-- Added flex container to align items in a row -->
+                        <div class="social-links flex items-center space-x-4">
+                            <a href="https://www.facebook.com/profile.php?id=100076303230180"
+                                class="social-link w-10 h-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-[var(--primary)] transition-all duration-300"
+                                title="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            </a>
+                        </div>
+                    </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Map Container -->
+            <div class="map-wrapper mb-8">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.9545323847788!2d121.94901657480428!3d10.737987789408468!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33ae384a75483001%3A0x829f6b2ce75cdace!2sSalumbides%20Variety!5e0!3m2!1sen!2sph!4v1777603026083!5m2!1sen!2sph"
+                    width="100%" height="450"
+                    style="border:0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);" allowfullscreen=""
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <!-- Directions Button -->
+            <div class="text-center">
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Salumbides+Variety+Hamtic+Antique"
+                    target="_blank" class="btn-primary">
+                    <i class="fas fa-directions mr-2"></i> Get Directions to Salumbides Variety
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-lg overflow-hidden box-shadow">
+                    <button class="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition"
+                        onclick="toggleFAQ(this)">
+                        <span class="font-bold text-lg">How do I schedule an appointment?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 bg-gray-50">
+                        <p class="text-gray-700">You can schedule an appointment by clicking the "Book Now" button on
+                            our website, calling us directly, or visiting our salon in person. We also accept online
+                            bookings for your convenience.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-lg overflow-hidden box-shadow">
+                    <button class="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition"
+                        onclick="toggleFAQ(this)">
+                        <span class="font-bold text-lg">What products do you use?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 bg-gray-50">
+                        <p class="text-gray-700">We use only premium, organic, and hypoallergenic grooming products that
+                            are safe for all pet types. Our products are specially selected to care for sensitive skin
+                            and ensure your pet's comfort.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-lg overflow-hidden box-shadow">
+                    <button class="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition"
+                        onclick="toggleFAQ(this)">
+                        <span class="font-bold text-lg">Do you offer services for anxious pets?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 bg-gray-50">
+                        <p class="text-gray-700">Yes! Our experienced groomers are trained to handle anxious and nervous
+                            pets with patience and care. We can discuss your pet's behavior during the booking process
+                            to ensure the best experience.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-lg overflow-hidden box-shadow">
+                    <button class="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition"
+                        onclick="toggleFAQ(this)">
+                        <span class="font-bold text-lg">How long does grooming typically take?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 bg-gray-50">
+                        <p class="text-gray-700">Grooming time varies depending on the service and your pet's size.
+                            Basic baths usually take 30-45 minutes, while full grooming packages can take 2-4 hours.
+                            We'll provide an estimate during booking.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="bg-white rounded-lg overflow-hidden box-shadow">
+                    <button class="w-full p-6 text-left flex items-center justify-between hover:bg-gray-50 transition"
+                        onclick="toggleFAQ(this)">
+                        <span class="font-bold text-lg">What is your cancellation policy?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-6 bg-gray-50">
+                        <p class="text-gray-700">We require 24 hours notice for cancellations. Cancellations made within
+                            24 hours of your appointment may incur a fee. If you need to reschedule, contact us as soon
+                            as possible.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Booking Modal -->
+        <div id="bookingModal" class="fixed inset-0 z-50 hidden flex items-center justify-center"
+            style="background-color: rgba(0, 0, 0, 0.5);">
+            <div
+                style="background: var(--light-bg); padding: 40px; border-radius: 20px; width: 90%; max-width: 500px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);">
+                <span class="close-btn float-right text-2xl font-bold cursor-pointer" onclick="closeBookingModal()">×</span>
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Book Your Pet's Appointment</h2>
+    
+                <form id="bookingForm" onsubmit="handleBooking(event)">
+                    <input type="text" name="customer_name"
+                        class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                        placeholder="Your Name" required="">
+                    <input type="email" name="customer_email"
+                        class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                        placeholder="Email Address" required="">
+                    <input type="tel" name="customer_phone"
+                        class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                        placeholder="Phone Number" required="">
+                    <input type="text" name="pet_name"
+                        class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                        placeholder="Pet Name" required="">
+    
+                    <select name="pet_type"
+                        class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                        required="">
+                        <option value="">Select Pet Type</option>
+                        <option value="dog">Dog</option>
+                        <option value="cat">Cat</option>
+                    </select>
+    
+                    <select name="service"
+                        class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                        required="">
+                        <option value="">Select Service</option>
+                        <option value="grooming">Pet Grooming</option>
+                        <option value="foods">Pet Foods & Accessories</option>
+                        <option value="transport">Pet Transport Services (Pick Up - Grooming - Drop Off)</option>
+                        <option value="cakes">Dog Cakes</option>
+                        <option value="stud">Stud & Shooter Services</option>
+                        <option value="boarding">Pet Hotel & Boarding</option>
+                    </select>
+    
+                    <input type="date" name="appointment_date"
+                        class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                        required="">
+    
+                    <select name="time_slot"
+                        class="w-full p-3 mb-4 border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                        required="">
+                        <option value="">Select Time Slot</option>
+                        <option value="9am">9:00 AM</option>
+                        <option value="10am">10:00 AM</option>
+                        <option value="11am">11:00 AM</option>
+                        <option value="2pm">2:00 PM</option>
+                        <option value="3pm">3:00 PM</option>
+                        <option value="4pm">4:00 PM</option>
+                    </select>
+    
+                    <button type="submit" class="btn-primary w-full">
+                        <i class="fas fa-check mr-2"></i> Confirm Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden flex items-center justify-center"
+        style="background-color: rgba(0, 0, 0, 0.5);">
+        <div
+            style="background: var(--light-bg); padding: 40px; border-radius: 20px; width: 90%; max-width: 500px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); text-align: center;">
+            <span class="close-btn float-right text-2xl font-bold cursor-pointer"
+                onclick="closeSuccessModal()">&times;</span>
+            <div class="text-6xl mb-6">✨</div>
+            <h2 class="text-3xl font-bold mb-4 gradient-text">Booking Confirmed!</h2>
+            <p class="text-gray-600 mb-6">Your appointment has been successfully scheduled. We'll send you a
+                confirmation email shortly.</p>
+            <button onclick="closeSuccessModal()" class="btn-primary">
+                <i class="fas fa-home mr-2"></i> Back to Contact
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">BATHE Ń BARK</h3>
+                    <p class="text-gray-400">Premium pet grooming services with love and care.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                        <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Hours</h4>
+                    <p class="text-gray-400 text-sm">Mon-Sat: 8:00 AM - 7:00 PM</p>
+                    <p class="text-gray-400 text-sm">Sun: 9:00 AM - 6:00 PM</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i
+                                class="fab fa-facebook"></i></a>
+
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-gray-700 mb-8">
+
+            <div class="text-center text-gray-400 text-sm">
+                <p>&copy; 2024 BATHE Ń BARK Pet Grooming Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/booking.js"></script>
+    <script>
+        // Mobile Menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Contact Form Handler
+        function handleContactForm(event) {
+            event.preventDefault();
+
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            document.getElementById('contactForm').reset();
+
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        // FAQ Toggle
+        function toggleFAQ(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                if (item !== answer) {
+                    item.classList.add('hidden');
+                    item.previousElementSibling.querySelector('i').style.transform = 'rotate(0deg)';
+                }
+            });
+
+            answer.classList.toggle('hidden');
+            icon.style.transform = answer.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+
+        // Booking Modal Functions
+        function openBookingModal() {
+            document.getElementById('bookingModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.addEventListener('click', function (event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target === modal) closeBookingModal();
+        });
+
+        // Add styling for FAQ icon transition
+        const style = document.createElement('style');
+        style.textContent = `
+            .faq-answer {
+                transition: all 0.3s ease;
+            }
+            button i {
+                transition: transform 0.3s ease;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BATHE Ń BARK - Premium Pet Grooming Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #D4A574;
+            --secondary: #8B7355;
+            --light-bg: #FBF8F3;
+            --accent: #E8D4C4;
+            --text-dark: #3D2817;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 1;
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(2deg);
+            }
+        }
+
+        @keyframes floatAlt {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(-2deg);
+            }
+        }
+
+        @keyframes floatImage {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-40px);
+            }
+        }
+
+        .float-slow {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-alt {
+            animation: floatAlt 5s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .float-image {
+            animation: floatImage 4s ease-in-out infinite;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hover Effects */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(212, 165, 116, 0.3);
+        }
+
+        /* Sticky Navigation */
+        nav {
+            backdrop-filter: blur(10px);
+            background: rgba(251, 248, 243, 0.8);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s;
+            border-radius: 3px;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(212, 165, 116, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 165, 116, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Updated Modal Styles for Visibility */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            overflow-y: auto;
+            /* Allows the whole modal to scroll if needed */
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            margin: 40px auto;
+            /* Centers the modal with top/bottom spacing */
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 20px;
+            margin-bottom: 15px;
+            border: 2px solid #E8D4C4;
+            border-radius: 12px;
+            background: #FBF8F3;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.2);
+        }
+
+        /* Form Styles */
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 10px 0 20px 0;
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            background: white;
+            color: var(--text-dark);
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
+        }
+
+        select.form-input {
+            cursor: pointer;
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(212, 165, 116, 0.2);
+        }
+
+        /* Star Rating */
+        .stars {
+            color: #FFD700;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* Section Styling */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .modal-content {
+                padding: 30px;
+            }
+        }
+    </style>
+    <style>
+        *,
+        ::before,
+        ::after {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        ::backdrop {
+            --tw-border-spacing-x: 0;
+            --tw-border-spacing-y: 0;
+            --tw-translate-x: 0;
+            --tw-translate-y: 0;
+            --tw-rotate: 0;
+            --tw-skew-x: 0;
+            --tw-skew-y: 0;
+            --tw-scale-x: 1;
+            --tw-scale-y: 1;
+            --tw-pan-x: ;
+            --tw-pan-y: ;
+            --tw-pinch-zoom: ;
+            --tw-scroll-snap-strictness: proximity;
+            --tw-gradient-from-position: ;
+            --tw-gradient-via-position: ;
+            --tw-gradient-to-position: ;
+            --tw-ordinal: ;
+            --tw-slashed-zero: ;
+            --tw-numeric-figure: ;
+            --tw-numeric-spacing: ;
+            --tw-numeric-fraction: ;
+            --tw-ring-inset: ;
+            --tw-ring-offset-width: 0px;
+            --tw-ring-offset-color: #fff;
+            --tw-ring-color: rgb(59 130 246 / 0.5);
+            --tw-ring-offset-shadow: 0 0 #0000;
+            --tw-ring-shadow: 0 0 #0000;
+            --tw-shadow: 0 0 #0000;
+            --tw-shadow-colored: 0 0 #0000;
+            --tw-blur: ;
+            --tw-brightness: ;
+            --tw-contrast: ;
+            --tw-grayscale: ;
+            --tw-hue-rotate: ;
+            --tw-invert: ;
+            --tw-saturate: ;
+            --tw-sepia: ;
+            --tw-drop-shadow: ;
+            --tw-backdrop-blur: ;
+            --tw-backdrop-brightness: ;
+            --tw-backdrop-contrast: ;
+            --tw-backdrop-grayscale: ;
+            --tw-backdrop-hue-rotate: ;
+            --tw-backdrop-invert: ;
+            --tw-backdrop-opacity: ;
+            --tw-backdrop-saturate: ;
+            --tw-backdrop-sepia: ;
+            --tw-contain-size: ;
+            --tw-contain-layout: ;
+            --tw-contain-paint: ;
+            --tw-contain-style:
+        }
+
+        /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */
+        *,
+        ::after,
+        ::before {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid;
+            border-color: #e5e7eb
+        }
+
+        ::after,
+        ::before {
+            --tw-content: ''
+        }
+
+        :host,
+        html {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            -moz-tab-size: 4;
+            tab-size: 4;
+            font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        body {
+            margin: 0;
+            line-height: inherit
+        }
+
+        hr {
+            height: 0;
+            color: inherit;
+            border-top-width: 1px
+        }
+
+        abbr:where([title]) {
+            -webkit-text-decoration: underline dotted;
+            text-decoration: underline dotted
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: inherit;
+            font-weight: inherit
+        }
+
+        a {
+            color: inherit;
+            text-decoration: inherit
+        }
+
+        b,
+        strong {
+            font-weight: bolder
+        }
+
+        code,
+        kbd,
+        pre,
+        samp {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-feature-settings: normal;
+            font-variation-settings: normal;
+            font-size: 1em
+        }
+
+        small {
+            font-size: 80%
+        }
+
+        sub,
+        sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline
+        }
+
+        sub {
+            bottom: -.25em
+        }
+
+        sup {
+            top: -.5em
+        }
+
+        table {
+            text-indent: 0;
+            border-color: inherit;
+            border-collapse: collapse
+        }
+
+        button,
+        input,
+        optgroup,
+        select,
+        textarea {
+            font-family: inherit;
+            font-feature-settings: inherit;
+            font-variation-settings: inherit;
+            font-size: 100%;
+            font-weight: inherit;
+            line-height: inherit;
+            letter-spacing: inherit;
+            color: inherit;
+            margin: 0;
+            padding: 0
+        }
+
+        button,
+        select {
+            text-transform: none
+        }
+
+        button,
+        input:where([type=button]),
+        input:where([type=reset]),
+        input:where([type=submit]) {
+            -webkit-appearance: button;
+            background-color: transparent;
+            background-image: none
+        }
+
+        :-moz-focusring {
+            outline: auto
+        }
+
+        :-moz-ui-invalid {
+            box-shadow: none
+        }
+
+        progress {
+            vertical-align: baseline
+        }
+
+        ::-webkit-inner-spin-button,
+        ::-webkit-outer-spin-button {
+            height: auto
+        }
+
+        [type=search] {
+            -webkit-appearance: textfield;
+            outline-offset: -2px
+        }
+
+        ::-webkit-search-decoration {
+            -webkit-appearance: none
+        }
+
+        ::-webkit-file-upload-button {
+            -webkit-appearance: button;
+            font: inherit
+        }
+
+        summary {
+            display: list-item
+        }
+
+        blockquote,
+        dd,
+        dl,
+        figure,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        hr,
+        p,
+        pre {
+            margin: 0
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 0
+        }
+
+        legend {
+            padding: 0
+        }
+
+        menu,
+        ol,
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        dialog {
+            padding: 0
+        }
+
+        textarea {
+            resize: vertical
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            opacity: 1;
+            color: #9ca3af
+        }
+
+        [role=button],
+        button {
+            cursor: pointer
+        }
+
+        :disabled {
+            cursor: default
+        }
+
+        audio,
+        canvas,
+        embed,
+        iframe,
+        img,
+        object,
+        svg,
+        video {
+            display: block;
+            vertical-align: middle
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto
+        }
+
+        [hidden]:where(:not([hidden=until-found])) {
+            display: none
+        }
+
+        .fixed {
+            position: fixed
+        }
+
+        .absolute {
+            position: absolute
+        }
+
+        .relative {
+            position: relative
+        }
+
+        .inset-0 {
+            inset: 0px
+        }
+
+        .top-0 {
+            top: 0px
+        }
+
+        .z-40 {
+            z-index: 40
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .mb-3 {
+            margin-bottom: 0.75rem
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem
+        }
+
+        .mb-8 {
+            margin-bottom: 2rem
+        }
+
+        .ml-4 {
+            margin-left: 1rem
+        }
+
+        .mr-2 {
+            margin-right: 0.5rem
+        }
+
+        .mt-12 {
+            margin-top: 3rem
+        }
+
+        .mt-4 {
+            margin-top: 1rem
+        }
+
+        .block {
+            display: block
+        }
+
+        .inline-block {
+            display: inline-block
+        }
+
+        .flex {
+            display: flex
+        }
+
+        .grid {
+            display: grid
+        }
+
+        .hidden {
+            display: none
+        }
+
+        .h-12 {
+            height: 3rem
+        }
+
+        .h-96 {
+            height: 24rem
+        }
+
+        .h-full {
+            height: 100%
+        }
+
+        .w-12 {
+            width: 3rem
+        }
+
+        .w-full {
+            width: 100%
+        }
+
+        .max-w-7xl {
+            max-width: 80rem
+        }
+
+        .max-w-sm {
+            max-width: 24rem
+        }
+
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        .flex-col {
+            flex-direction: column
+        }
+
+        .items-center {
+            align-items: center
+        }
+
+        .justify-center {
+            justify-content: center
+        }
+
+        .justify-between {
+            justify-content: space-between
+        }
+
+        .gap-12 {
+            gap: 3rem
+        }
+
+        .gap-4 {
+            gap: 1rem
+        }
+
+        .gap-8 {
+            gap: 2rem
+        }
+
+        .space-x-2> :not([hidden])~ :not([hidden]) {
+            --tw-space-x-reverse: 0;
+            margin-right: calc(0.5rem * var(--tw-space-x-reverse));
+            margin-left: calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))
+        }
+
+        .space-x-4> :not([hidden])~ :not([hidden]) {
+            --tw-space-x-reverse: 0;
+            margin-right: calc(1rem * var(--tw-space-x-reverse));
+            margin-left: calc(1rem * calc(1 - var(--tw-space-x-reverse)))
+        }
+
+        .space-x-8> :not([hidden])~ :not([hidden]) {
+            --tw-space-x-reverse: 0;
+            margin-right: calc(2rem * var(--tw-space-x-reverse));
+            margin-left: calc(2rem * calc(1 - var(--tw-space-x-reverse)))
+        }
+
+        .space-y-2> :not([hidden])~ :not([hidden]) {
+            --tw-space-y-reverse: 0;
+            margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+            margin-bottom: calc(0.5rem * var(--tw-space-y-reverse))
+        }
+
+        .space-y-8> :not([hidden])~ :not([hidden]) {
+            --tw-space-y-reverse: 0;
+            margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse)));
+            margin-bottom: calc(2rem * var(--tw-space-y-reverse))
+        }
+
+        .rounded-3xl {
+            border-radius: 1.5rem
+        }
+
+        .rounded-full {
+            border-radius: 9999px
+        }
+
+        .border-gray-700 {
+            --tw-border-opacity: 1;
+            border-color: rgb(55 65 81 / var(--tw-border-opacity, 1))
+        }
+
+        .bg-gray-900 {
+            --tw-bg-opacity: 1;
+            background-color: rgb(17 24 39 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-white {
+            --tw-bg-opacity: 1;
+            background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+        }
+
+        .bg-gradient-to-b {
+            background-image: linear-gradient(to bottom, var(--tw-gradient-stops))
+        }
+
+        .bg-gradient-to-br {
+            background-image: linear-gradient(to bottom right, var(--tw-gradient-stops))
+        }
+
+        .from-white {
+            --tw-gradient-from: #fff var(--tw-gradient-from-position);
+            --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+        }
+
+        .from-yellow-200 {
+            --tw-gradient-from: #fef08a var(--tw-gradient-from-position);
+            --tw-gradient-to: rgb(254 240 138 / 0) var(--tw-gradient-to-position);
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+        }
+
+        .from-yellow-50 {
+            --tw-gradient-from: #fefce8 var(--tw-gradient-from-position);
+            --tw-gradient-to: rgb(254 252 232 / 0) var(--tw-gradient-to-position);
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to)
+        }
+
+        .to-orange-100 {
+            --tw-gradient-to: #ffedd5 var(--tw-gradient-to-position)
+        }
+
+        .to-white {
+            --tw-gradient-to: #fff var(--tw-gradient-to-position)
+        }
+
+        .to-yellow-50 {
+            --tw-gradient-to: #fefce8 var(--tw-gradient-to-position)
+        }
+
+        .p-4 {
+            padding: 1rem
+        }
+
+        .p-8 {
+            padding: 2rem
+        }
+
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem
+        }
+
+        .py-12 {
+            padding-top: 3rem;
+            padding-bottom: 3rem
+        }
+
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem
+        }
+
+        .py-20 {
+            padding-top: 5rem;
+            padding-bottom: 5rem
+        }
+
+        .py-4 {
+            padding-top: 1rem;
+            padding-bottom: 1rem
+        }
+
+        .pb-20 {
+            padding-bottom: 5rem
+        }
+
+        .pb-4 {
+            padding-bottom: 1rem
+        }
+
+        .pt-32 {
+            padding-top: 8rem
+        }
+
+        .pt-8 {
+            padding-top: 2rem
+        }
+
+        .text-center {
+            text-align: center
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+            line-height: 2rem
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+            line-height: 2.25rem
+        }
+
+        .text-4xl {
+            font-size: 2.25rem;
+            line-height: 2.5rem
+        }
+
+        .text-5xl {
+            font-size: 3rem;
+            line-height: 1
+        }
+
+        .text-6xl {
+            font-size: 3.75rem;
+            line-height: 1
+        }
+
+        .text-lg {
+            font-size: 1.125rem;
+            line-height: 1.75rem
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+            line-height: 1.25rem
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+            line-height: 1.75rem
+        }
+
+        .font-bold {
+            font-weight: 700
+        }
+
+        .leading-relaxed {
+            line-height: 1.625
+        }
+
+        .leading-tight {
+            line-height: 1.25
+        }
+
+        .text-gray-400 {
+            --tw-text-opacity: 1;
+            color: rgb(156 163 175 / var(--tw-text-opacity, 1))
+        }
+
+        .text-gray-500 {
+            --tw-text-opacity: 1;
+            color: rgb(107 114 128 / var(--tw-text-opacity, 1))
+        }
+
+        .text-gray-600 {
+            --tw-text-opacity: 1;
+            color: rgb(75 85 99 / var(--tw-text-opacity, 1))
+        }
+
+        .text-gray-700 {
+            --tw-text-opacity: 1;
+            color: rgb(55 65 81 / var(--tw-text-opacity, 1))
+        }
+
+        .text-white {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        .opacity-30 {
+            opacity: 0.3
+        }
+
+        .blur-3xl {
+            --tw-blur: blur(64px);
+            filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+        }
+
+        .transition {
+            transition-property: color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms
+        }
+
+        .hover\:text-white:hover {
+            --tw-text-opacity: 1;
+            color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+        }
+
+        @media (min-width: 640px) {
+            .sm\:flex-row {
+                flex-direction: row
+            }
+
+            .sm\:px-6 {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem
+            }
+        }
+
+        @media (min-width: 768px) {
+            .md\:h-full {
+                height: 100%
+            }
+
+            .md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .md\:grid-cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+
+            .md\:grid-cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr))
+            }
+
+            .md\:text-6xl {
+                font-size: 3.75rem;
+                line-height: 1
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:flex {
+                display: flex
+            }
+
+            .lg\:hidden {
+                display: none
+            }
+
+            .lg\:grid-cols-4 {
+                grid-template-columns: repeat(4, minmax(0, 1fr))
+            }
+
+            .lg\:px-8 {
+                padding-left: 2rem;
+                padding-right: 2rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-spa text-2xl" style="color: var(--primary);"></i>
+                    <span class="text-xl font-bold gradient-text">BATHE Ń BARK</span>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobileMenuBtn" class="lg:hidden text-2xl" style="color: var(--primary);">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="services.html" class="nav-link">Services</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                    <button onclick="openBookingModal()" class="btn-primary">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden pb-4">
+                <a href="#home" class="block py-2 nav-link">Home</a>
+                <a href="about.html" class="block py-2 nav-link">About</a>
+                <a href="services.html" class="block py-2 nav-link">Services</a>
+                <a href="gallery.html" class="block py-2 nav-link">Gallery</a>
+                <a href="contact.html" class="block py-2 nav-link">Contact</a>
+                <button onclick="openBookingModal()" class="btn-primary w-full mt-4">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-yellow-50 to-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="space-y-8">
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+                        Pamper Your Pets with <span class="gradient-text">Love &amp; Care</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        BATHE Ń BARK is your premier destination for professional pet grooming services. We treat every
+                        furry friend like family, ensuring they leave our salon looking and feeling absolutely purrfect!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="openBookingModal()" class="btn-primary">
+                            <i class="fas fa-calendar-check mr-2"></i> Book Now
+                        </button>
+                        <button class="btn-secondary" onclick="document.querySelector('#services').scrollIntoView()">
+                            <i class="fas fa-paw mr-2"></i> View Services
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-8">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold gradient-text">500+</p>
+                            <p class="text-sm text-gray-600">Happy Pets</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold gradient-text">8+</p>
+                            <p class="text-sm text-gray-600">Years Experience</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold gradient-text">4.9★</p>
+                            <p class="text-sm text-gray-600">Average Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image with Float Animation -->
+                <div class="relative h-96 md:h-full">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-br from-yellow-200 to-orange-100 rounded-3xl blur-3xl opacity-30">
+                    </div>
+                    <div class="relative w-full h-full flex items-center justify-center float-image">
+                        <svg viewBox="0 0 300 300" class="w-full max-w-sm" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background circle -->
+                            <circle cx="150" cy="150" r="140" fill="var(--accent)" opacity="0.3"></circle>
+
+                            <!-- Pet illustration (cute dog silhouette) -->
+                            <g transform="translate(150, 120)">
+                                <!-- Head -->
+                                <circle cx="0" cy="0" r="35" fill="var(--primary)"></circle>
+                                <!-- Left ear -->
+                                <ellipse cx="-20" cy="-35" rx="15" ry="25" fill="var(--secondary)"></ellipse>
+                                <!-- Right ear -->
+                                <ellipse cx="20" cy="-35" rx="15" ry="25" fill="var(--secondary)"></ellipse>
+                                <!-- Snout -->
+                                <ellipse cx="0" cy="15" rx="20" ry="18" fill="#E8D4C4"></ellipse>
+                                <!-- Eyes -->
+                                <circle cx="-12" cy="-8" r="6" fill="#3D2817"></circle>
+                                <circle cx="12" cy="-8" r="6" fill="#3D2817"></circle>
+                                <!-- Nose -->
+                                <circle cx="0" cy="15" r="5" fill="#3D2817"></circle>
+                            </g>
+
+                            <!-- Body -->
+                            <g transform="translate(150, 180)">
+                                <ellipse cx="0" cy="0" rx="40" ry="45" fill="var(--primary)"></ellipse>
+                                <!-- Front left leg -->
+                                <rect x="-20" y="40" width="12" height="35" rx="6" fill="var(--primary)"></rect>
+                                <!-- Front right leg -->
+                                <rect x="8" y="40" width="12" height="35" rx="6" fill="var(--primary)"></rect>
+                                <!-- Tail -->
+                                <path d="M 35 -10 Q 70 -25 75 10" stroke="var(--secondary)" stroke-width="16"
+                                    fill="none" stroke-linecap="round"></path>
+                            </g>
+
+                            <!-- Grooming elements -->
+                            <g opacity="0.8">
+                                <circle cx="80" cy="60" r="8" fill="#FF69B4" opacity="0.6"></circle>
+                                <circle cx="220" cy="80" r="6" fill="#FF69B4" opacity="0.6"></circle>
+                                <circle cx="100" cy="220" r="7" fill="#FF69B4" opacity="0.6"></circle>
+                                <circle cx="200" cy="210" r="6" fill="#FF69B4" opacity="0.6"></circle>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Services Section -->
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title">Our Services</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card glass-effect p-8 text-center">
+                    <div class="inline-block p-4 rounded-full mb-6" style="background: rgba(212, 165, 116, 0.1);">
+                        <i class="fas fa-cut text-5xl" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Grooming</h3>
+                    <p class="text-gray-600 mb-6">Luxurious bathing with organic shampoo and conditioner for a
+                        silky-smooth coat</p>
+                    <button onclick="openBookingModal()" class="btn-primary w-full">
+                        <i class="fas fa-book mr-2"></i> Book Service
+                    </button>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="service-card glass-effect p-8 text-center">
+                    <div class="inline-block p-4 rounded-full mb-6" style="background: rgba(212, 165, 116, 0.1);">
+                        <i class="fas fa-shopping-basket text-5xl" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Foods & Accessories</h3>
+                    <p class="text-gray-600 mb-6">Professional grooming and haircuts tailored to your pet's breed and
+                        style</p>
+                    <button onclick="openBookingModal()" class="btn-primary w-full">
+                        <i class="fas fa-book mr-2"></i> Book Service
+                    </button>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="service-card glass-effect p-8 text-center">
+                    <div class="inline-block p-4 rounded-full mb-6" style="background: rgba(212, 165, 116, 0.1);">
+                        <i class="fas fa-shuttle-van text-5xl" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Pet Transport Services</h3>
+                    <p class="text-gray-600 mb-6">Gentle nail trimming and paw pad care for healthy and comfortable feet
+                    </p>
+                    <button onclick="openBookingModal()" class="btn-primary w-full">
+                        <i class="fas fa-book mr-2"></i> Book Service
+                    </button>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="service-card glass-effect p-8 text-center">
+                    <div class="inline-block p-4 rounded-full mb-6" style="background: rgba(212, 165, 116, 0.1);">
+                        <i class="fas fa-cake-candles text-5xl" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Dog Cakes</h3>
+                    <p class="text-gray-600 mb-6">Gentle nail trimming and paw pad care for healthy and comfortable feet
+                    </p>
+                    <button onclick="openBookingModal()" class="btn-primary w-full">
+                        <i class="fas fa-book mr-2"></i> Book Service
+                    </button>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="service-card glass-effect p-8 text-center">
+                    <div class="inline-block p-4 rounded-full mb-6" style="background: rgba(212, 165, 116, 0.1);">
+                        <i class="fas fa-dna text-5xl" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Stud & Shooter Services</h3>
+                    <p class="text-gray-600 mb-6">Gentle nail trimming and paw pad care for healthy and comfortable feet
+                    </p>
+                    <button onclick="openBookingModal()" class="btn-primary w-full">
+                        <i class="fas fa-book mr-2"></i> Book Service
+                    </button>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="service-card glass-effect p-8 text-center">
+                    <div class="inline-block p-4 rounded-full mb-6" style="background: rgba(212, 165, 116, 0.1);">
+                        <i class="fas fa-hotel text-5xl" style="color: var(--primary);"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Pet Hotel & Boarding</h3>
+                    <p class="text-gray-600 mb-6">Gentle nail trimming and paw pad care for healthy and comfortable feet
+                    </p>
+                    <button onclick="openBookingModal()" class="btn-primary w-full">
+                        <i class="fas fa-book mr-2"></i> Book Service
+                    </button>
+                </div>
+            </div>
+
+            <!-- Explore More Services Button -->
+            <div class="text-center mt-12">
+                <a href="services.html" class="btn-secondary inline-block">
+                    <i class="fas fa-arrow-right mr-2"></i> View All Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title">Why Choose BATHE Ń BARK?</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-5xl mb-4">🏆</div>
+                    <h3 class="text-xl font-bold mb-3">Expert Groomers</h3>
+                    <p class="text-gray-600">Certified professionals with years of experience handling all breeds</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl mb-4">❤️</div>
+                    <h3 class="text-xl font-bold mb-3">Pet-Friendly Care</h3>
+                    <p class="text-gray-600">Gentle handling with love and patience for every furry friend</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl mb-4">🌿</div>
+                    <h3 class="text-xl font-bold mb-3">Premium Products</h3>
+                    <p class="text-gray-600">Organic and hypoallergenic grooming products for sensitive skin</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold mb-3">Quick Service</h3>
+                    <p class="text-gray-600">Efficient appointments without compromising quality care</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-yellow-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-title">What Pet Parents Say</h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full"
+                            style="background: linear-gradient(135deg, var(--secondary), var(--primary));"></div>
+                        <div class="ml-4">
+                            <h4 class="font-bold">Yanniee</h4>
+                            <p class="text-sm text-gray-600">Golden Retriever Owner</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p class="text-gray-700">"Thank youu BATHE Ń BARK for the best service as always, biskan late na kmi
+                        nagpa groom 😍
+                        Manong Potpot is very gwapo kag hamot2x kag gina balikan gd ang scent nga VS 🥰
+                        For all fur parents out there, recommended gd 💯."</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full"
+                            style="background: linear-gradient(135deg, var(--secondary), var(--primary));"></div>
+                        <div class="ml-4">
+                            <h4 class="font-bold">Adrew Villavert Campos</h4>
+                            <p class="text-sm text-gray-600">Cat Lover</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p class="text-gray-700">"Chanel’s Bath Day! Thank you sa special treatment always BATHE Ń BARK
+                        Lew-marc Barcelona! Satisfied and happy gd si Chanel. For pet hotel & boarding, grooming, food
+                        and accessories etc."</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full"
+                            style="background: linear-gradient(135deg, var(--secondary), var(--primary));"></div>
+                        <div class="ml-4">
+                            <h4 class="font-bold">Kian Vera</h4>
+                            <p class="text-sm text-gray-600">Poodle Owner</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <p class="text-gray-700">"This is our second-time to avail the grooming services and Dani always
+                        enjoyed his visits here. The staff are friendly and professional. Thank you for the great
+                        services!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-orange-100 to-yellow-100">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-6">Ready to Pamper Your Pet?</h2>
+            <p class="text-xl text-gray-700 mb-8">
+                Schedule an appointment with our expert groomers today and give your furry friend the care they deserve.
+            </p>
+            <button onclick="openBookingModal()" class="btn-primary inline-block">
+                <i class="fas fa-calendar-check mr-2"></i> Book Your Appointment
+            </button>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+<div id="bookingModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4"
+    style="background-color: rgba(0, 0, 0, 0.5);">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl p-6 shadow-2xl relative"
+        style="background: var(--light-bg);">
+        
+        <span class="close-btn float-right text-2xl font-bold cursor-pointer leading-none"
+            onclick="closeBookingModal()">&times;</span>
+        <h2 class="text-2xl font-bold mb-4 gradient-text">Book Appointment</h2>
+
+        <form id="bookingForm" onsubmit="handleBooking(event)" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" name="customer_name"
+                    class="w-full p-2.5 text-sm border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    placeholder="Your Name" required>
+                <input type="email" name="customer_email"
+                    class="w-full p-2.5 text-sm border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    placeholder="Email Address" required>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="tel" name="customer_phone"
+                    class="w-full p-2.5 text-sm border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    placeholder="Phone Number" required>
+                <input type="text" name="pet_name"
+                    class="w-full p-2.5 text-sm border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    placeholder="Pet Name" required>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <select name="pet_type"
+                    class="w-full p-2.5 text-sm border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    required>
+                    <option value="">Select Pet Type</option>
+                    <option value="dog">Dog</option>
+                    <option value="cat">Cat</option>
+                </select>
+
+                <input type="date" name="appointment_date"
+                    class="w-full p-2.5 text-sm border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                    required>
+            </div>
+
+            <select name="service"
+                class="w-full p-2.5 text-sm border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                required>
+                <option value="">Select Service</option>
+                <option value="grooming">Pet Grooming</option>
+                <option value="foods">Pet Foods & Accessories</option>
+                <option value="transport">Pet Transport Services (Pick Up - Grooming - Drop Off)</option>
+                <option value="cakes">Dog Cakes</option>
+                <option value="stud">Stud & Shooter Services</option>
+                <option value="boarding">Pet Hotel & Boarding</option>
+            </select>
+
+            <select name="time_slot"
+                class="w-full p-2.5 text-sm border-2 border-yellow-200 rounded-lg focus:outline-none focus:border-yellow-400"
+                required>
+                <option value="">Select Time Slot</option>
+                <option value="9am">9:00 AM</option>
+                <option value="10am">10:00 AM</option>
+                <option value="11am">11:00 AM</option>
+                <option value="2pm">2:00 PM</option>
+                <option value="3pm">3:00 PM</option>
+                <option value="4pm">4:00 PM</option>
+            </select>
+
+            <button type="submit" class="btn-primary w-full py-2.5 mt-2">
+                <i class="fas fa-check mr-2"></i> Confirm Booking
+            </button>
+        </form>
+    </div>
+</div>
+
+    <!-- Success Modal -->
+<div id="successModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4"
+    style="background-color: rgba(0, 0, 0, 0.5);">
+    <div class="w-full max-w-md rounded-2xl p-8 shadow-2xl relative mx-auto text-center"
+        style="background: var(--light-bg);">
+        
+        <span class="close-btn absolute top-4 right-5 text-2xl font-bold cursor-pointer leading-none"
+            onclick="closeSuccessModal()">&times;</span>
+        
+        <div class="text-6xl mb-4">✨</div>
+        <h2 class="text-3xl font-bold mb-3 gradient-text">Booking Confirmed!</h2>
+        <p class="text-gray-600 mb-4">
+            Your appointment has been successfully scheduled. We'll send you a confirmation email shortly.
+        </p>
+        <p class="text-sm text-gray-500 mb-6">
+            Our team will contact you 24 hours before your appointment to confirm details.
+        </p>
+        <button onclick="closeSuccessModal()" class="btn-primary mx-auto">
+            <i class="fas fa-home mr-2"></i> Back to Page
+        </button>
+    </div>
+</div>
+
+            <!-- Footer -->
+            <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8 relative">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid md:grid-cols-4 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">BATHE Ń BARK</h3>
+                            <p class="text-gray-400">Premium pet grooming services with love and care.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Quick Links</h4>
+                            <ul class="space-y-2 text-gray-400">
+                                <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                                <li><a href="about.html" class="hover:text-white transition">About</a></li>
+                                <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                                <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Hours</h4>
+                            <p class="text-gray-400 text-sm">Mon-Fri: 8:00 AM - 7:00 PM</p>
+                            <p class="text-gray-400 text-sm">Sun: 9:00 AM - 6:00 PM</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-gray-400 hover:text-white transition text-xl">
+                                    <i class="fab fa-facebook"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-gray-700 mb-8">
+
+                    <div class="text-center text-gray-400 text-sm">
+                        <p>© 2024 BATHE Ń BARK Pet Grooming Services. All rights reserved.</p>
+                        <!-- Optional: Link-style back to top in footer text -->
+                        <!-- Back to Top Button -->
+                        <!-- Back to Top Button -->
+                        <button id="backToTop"
+                            class="fixed bottom-8 right-8 z-50 bg-yellow-500 hover:bg-yellow-600 text-white w-12 h-12 rounded-full shadow-lg transition-all duration-300 transform translate-y-20 opacity-0 flex items-center justify-center">
+                            <i class="fas fa-chevron-up"></i>
+                        </button>
+
+                    </div>
+                </div>
+            </footer>
+
+            <!-- JavaScript -->
+            <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+            <script src="js/supabase-config.js"></script>
+            <script src="js/booking.js"></script>
+            <script>
+                document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+                    const menu = document.getElementById('mobileMenu');
+                    menu.classList.toggle('hidden');
+                });
+
+                function openBookingModal() {
+                    document.getElementById('bookingModal').classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeBookingModal() {
+                    document.getElementById('bookingModal').classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+
+                function closeSuccessModal() {
+                    document.getElementById('successModal').classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+
+                const backToTopBtn = document.getElementById('backToTop');
+
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.remove('translate-y-20', 'opacity-0');
+                        backToTopBtn.classList.add('translate-y-0', 'opacity-100');
+                    } else {
+                        backToTopBtn.classList.remove('translate-y-0', 'opacity-100');
+                        backToTopBtn.classList.add('translate-y-20', 'opacity-0');
+                    }
+                });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            </script>
+
+
+</body>
+
+</html>
