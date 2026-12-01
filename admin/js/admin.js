@@ -117,8 +117,35 @@ loginForm.addEventListener('submit', async (e) => {
     }
 });
 
-logoutBtn.addEventListener('click', async () => {
+logoutBtn.addEventListener('click', openLogoutConfirmModal);
+
+const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+const loginPasswordInput = document.getElementById('loginPassword');
+const togglePasswordIcon = document.getElementById('togglePasswordIcon');
+if (togglePasswordBtn && loginPasswordInput && togglePasswordIcon) {
+    togglePasswordBtn.addEventListener('click', () => {
+        const isPassword = loginPasswordInput.type === 'password';
+        loginPasswordInput.type = isPassword ? 'text' : 'password';
+        togglePasswordIcon.classList.toggle('fa-eye', !isPassword);
+        togglePasswordIcon.classList.toggle('fa-eye-slash', isPassword);
+        togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    });
+}
+
+function openLogoutConfirmModal() {
+    document.getElementById('logoutConfirmModal').classList.remove('hidden');
+}
+
+function closeLogoutConfirmModal() {
+    document.getElementById('logoutConfirmModal').classList.add('hidden');
+}
+
+document.getElementById('confirmLogoutBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('confirmLogoutBtn');
+    btn.disabled = true;
     await window.supabaseClient.auth.signOut();
+    btn.disabled = false;
+    closeLogoutConfirmModal();
 });
 
 // Data Loading & Realtime
@@ -203,18 +230,17 @@ function getFilteredAppointments() {
     });
 }
 
-function buildActionButtons(item, isMobile = false) {
-    const pad = isMobile ? 'px-3 py-2 min-h-[40px]' : 'px-2.5 py-1.5';
+function buildActionButtons(item) {
     const buttons = [];
     if (item.status === 'pending') {
-        buttons.push(`<button onclick="updateStatus('${item.id}', 'confirmed')" class="${pad} rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition cursor-pointer" title="Confirm"><i class="fas fa-check mr-1"></i>Confirm</button>`);
+        buttons.push(`<button onclick="openActionConfirmModal('${item.id}', 'confirmed')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition cursor-pointer" title="Confirm"><i class="fas fa-check mr-1"></i>Confirm</button>`);
     }
     if (item.status === 'pending' || item.status === 'confirmed') {
-        buttons.push(`<button onclick="updateStatus('${item.id}', 'completed')" class="${pad} rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer" title="Complete"><i class="fas fa-check-double mr-1"></i>Done</button>`);
-        buttons.push(`<button onclick="updateStatus('${item.id}', 'cancelled')" class="${pad} rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer" title="Cancel"><i class="fas fa-ban${isMobile ? ' mr-1' : ''}"></i>${isMobile ? 'Cancel' : ''}</button>`);
+        buttons.push(`<button onclick="openActionConfirmModal('${item.id}', 'completed')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer" title="Complete"><i class="fas fa-check-double mr-1"></i>Done</button>`);
+        buttons.push(`<button onclick="openActionConfirmModal('${item.id}', 'cancelled')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer" title="Cancel"><i class="fas fa-ban"></i></button>`);
     }
-    buttons.push(`<button onclick="openNotesModal('${item.id}')" class="${pad} rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition cursor-pointer" title="Details & Notes"><i class="fas fa-sticky-note${isMobile ? ' mr-1' : ''}"></i>${isMobile ? 'Notes' : ''}</button>`);
-    buttons.push(`<button onclick="openDeleteModal('${item.id}')" class="${pad} rounded-xl text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer" title="Delete"><i class="fas fa-trash-alt"></i></button>`);
+    buttons.push(`<button onclick="openNotesModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition cursor-pointer" title="Details & Notes"><i class="fas fa-sticky-note"></i></button>`);
+    buttons.push(`<button onclick="openDeleteModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer" title="Delete"><i class="fas fa-trash-alt"></i></button>`);
     return buttons.join('');
 }
 
@@ -654,8 +680,9 @@ if (mobileRefreshBtn) {
 
 const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
 if (mobileLogoutBtn) {
-    mobileLogoutBtn.addEventListener('click', async () => {
-        await window.supabaseClient.auth.signOut();
+    mobileLogoutBtn.addEventListener('click', () => {
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        openLogoutConfirmModal();
     });
 }
 
@@ -689,6 +716,7 @@ window.addEventListener('click', (e) => {
     if (e.target.id === 'notesModal') closeNotesModal();
     if (e.target.id === 'deleteModal') closeDeleteModal();
     if (e.target.id === 'actionConfirmModal') closeActionConfirmModal();
+    if (e.target.id === 'logoutConfirmModal') closeLogoutConfirmModal();
 });
 
 initAuth();
