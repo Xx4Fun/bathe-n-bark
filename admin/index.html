@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FBF8F3">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>BATHE Ń BARK - Admin Appointments Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -57,23 +59,52 @@
     <div id="dashboardView" class="hidden min-h-screen flex flex-col">
         <!-- Sticky Top Nav -->
         <nav class="admin-nav sticky top-0 z-40">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-                <div class="flex items-center space-x-3">
-                    <i class="fas fa-paw text-2xl" style="color: var(--primary);"></i>
-                    <div>
-                        <span class="text-xl sm:text-2xl font-extrabold gradient-text block leading-tight">BATHE Ń BARK</span>
-                        <span class="text-xs font-medium" style="color: var(--secondary);">Appointments Admin</span>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+                <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                    <i class="fas fa-paw text-xl sm:text-2xl flex-shrink-0" style="color: var(--primary);"></i>
+                    <div class="min-w-0">
+                        <span class="text-lg sm:text-2xl font-extrabold gradient-text block leading-tight truncate">BATHE Ń BARK</span>
+                        <span class="text-[11px] sm:text-xs font-medium block" style="color: var(--secondary);">Appointments Admin</span>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3 sm:gap-4">
+                <!-- Desktop Controls -->
+                <div class="hidden md:flex items-center gap-4">
                     <span id="realtimeBadge"
-                        class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-green-100 text-green-800 border border-green-200">
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-green-100 text-green-800 border border-green-200">
                         <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Live
                     </span>
-                    <span id="adminEmailLabel" class="hidden md:inline text-sm font-medium"
-                        style="color: var(--secondary);"></span>
+                    <span id="adminEmailLabel" class="text-sm font-medium" style="color: var(--secondary);"></span>
                     <button id="logoutBtn" class="btn-secondary text-sm py-2 px-4">
+                        <i class="fas fa-sign-out-alt mr-1.5"></i> Sign Out
+                    </button>
+                </div>
+
+                <!-- Mobile Controls -->
+                <div class="flex md:hidden items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-green-100 text-green-800 border border-green-200">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Live
+                    </span>
+                    <button id="mobileMenuBtn" type="button" aria-label="Toggle admin menu"
+                        class="w-10 h-10 rounded-xl flex items-center justify-center border transition cursor-pointer"
+                        style="border-color: var(--accent); background: white; color: var(--text-dark);">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden border-t px-4 py-4 space-y-3"
+                style="border-color: var(--accent); background: rgba(251, 248, 243, 0.96);">
+                <div class="flex items-center justify-between text-xs" style="color: var(--secondary);">
+                    <span class="font-semibold uppercase tracking-wider">Signed in as</span>
+                    <span id="mobileAdminEmailLabel" class="font-medium truncate max-w-[200px]"></span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button id="mobileRefreshBtn" type="button" class="btn-secondary text-sm py-2.5 px-3 w-full">
+                        <i class="fas fa-sync-alt mr-1.5"></i> Refresh
+                    </button>
+                    <button id="mobileLogoutBtn" type="button" class="btn-primary text-sm py-2.5 px-3 w-full">
                         <i class="fas fa-sign-out-alt mr-1.5"></i> Sign Out
                     </button>
                 </div>
@@ -81,135 +112,156 @@
         </nav>
 
         <!-- Main Content -->
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-            <!-- KPI Summary Cards -->
-            <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                <div class="glass-effect p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider"
+        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-8">
+            <!-- KPI Summary Cards (clickable quick-filters) -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                <button type="button" data-kpi-status="all"
+                    class="kpi-card glass-effect p-4 sm:p-6 text-left transition hover:-translate-y-0.5 cursor-pointer">
+                    <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider"
                             style="color: var(--secondary);">Total Bookings</span>
-                        <i class="fas fa-calendar-alt text-lg" style="color: var(--primary);"></i>
+                        <i class="fas fa-calendar-alt text-base sm:text-lg" style="color: var(--primary);"></i>
                     </div>
-                    <p id="kpiTotal" class="text-3xl font-extrabold" style="color: var(--text-dark);">0</p>
-                </div>
+                    <p id="kpiTotal" class="text-2xl sm:text-3xl font-extrabold" style="color: var(--text-dark);">0</p>
+                </button>
 
-                <div class="glass-effect p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider"
-                            style="color: var(--secondary);">Pending Review</span>
-                        <i class="fas fa-clock text-lg text-amber-500"></i>
+                <button type="button" data-kpi-status="pending"
+                    class="kpi-card glass-effect p-4 sm:p-6 text-left transition hover:-translate-y-0.5 cursor-pointer">
+                    <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider"
+                            style="color: var(--secondary);">Pending</span>
+                        <i class="fas fa-clock text-base sm:text-lg text-amber-500"></i>
                     </div>
-                    <p id="kpiPending" class="text-3xl font-extrabold text-amber-700">0</p>
-                </div>
+                    <p id="kpiPending" class="text-2xl sm:text-3xl font-extrabold text-amber-700">0</p>
+                </button>
 
-                <div class="glass-effect p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider"
+                <button type="button" data-kpi-status="confirmed"
+                    class="kpi-card glass-effect p-4 sm:p-6 text-left transition hover:-translate-y-0.5 cursor-pointer">
+                    <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider"
                             style="color: var(--secondary);">Confirmed</span>
-                        <i class="fas fa-check-circle text-lg text-blue-500"></i>
+                        <i class="fas fa-check-circle text-base sm:text-lg text-blue-500"></i>
                     </div>
-                    <p id="kpiConfirmed" class="text-3xl font-extrabold text-blue-700">0</p>
-                </div>
+                    <p id="kpiConfirmed" class="text-2xl sm:text-3xl font-extrabold text-blue-700">0</p>
+                </button>
 
-                <div class="glass-effect p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider"
+                <button type="button" data-kpi-status="completed"
+                    class="kpi-card glass-effect p-4 sm:p-6 text-left transition hover:-translate-y-0.5 cursor-pointer">
+                    <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider"
                             style="color: var(--secondary);">Completed</span>
-                        <i class="fas fa-sparkles text-lg text-emerald-500"></i>
+                        <i class="fas fa-sparkles text-base sm:text-lg text-emerald-500"></i>
                     </div>
-                    <p id="kpiCompleted" class="text-3xl font-extrabold text-emerald-700">0</p>
-                </div>
+                    <p id="kpiCompleted" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</p>
+                </button>
             </section>
 
             <!-- Filters & Search Toolbar -->
-            <section class="glass-effect p-5 sm:p-6 space-y-4">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <!-- Status Pills -->
-                    <div id="statusFilters" class="flex flex-wrap gap-2">
-                        <button class="filter-pill active" data-status="all">All</button>
-                        <button class="filter-pill" data-status="pending">Pending</button>
-                        <button class="filter-pill" data-status="confirmed">Confirmed</button>
-                        <button class="filter-pill" data-status="completed">Completed</button>
-                        <button class="filter-pill" data-status="cancelled">Cancelled</button>
+            <section class="glass-effect p-4 sm:p-6 space-y-3 sm:space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                    <!-- Status Pills (single scrollable row on mobile) -->
+                    <div id="statusFilters" class="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-0.5 flex-1">
+                        <button class="filter-pill active flex-shrink-0" data-status="all">All</button>
+                        <button class="filter-pill flex-shrink-0" data-status="pending">Pending</button>
+                        <button class="filter-pill flex-shrink-0" data-status="confirmed">Confirmed</button>
+                        <button class="filter-pill flex-shrink-0" data-status="completed">Completed</button>
+                        <button class="filter-pill flex-shrink-0" data-status="cancelled">Cancelled</button>
                     </div>
 
-                    <!-- Refresh Button -->
-                    <button id="refreshBtn" class="btn-secondary text-sm py-2 px-4 self-start lg:self-auto">
+                    <!-- Desktop Refresh Button -->
+                    <button id="refreshBtn" class="hidden md:inline-flex btn-secondary text-sm py-2 px-4 flex-shrink-0">
                         <i class="fas fa-sync-alt mr-1.5"></i> Refresh
                     </button>
                 </div>
 
+                <!-- Search + Mobile Filters Toggle -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div class="relative">
-                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-sm"
-                            style="color: var(--secondary);"></i>
-                        <input type="text" id="searchInput" class="form-input pl-10"
-                            placeholder="Search customer, pet, email, or phone...">
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-sm"
+                                style="color: var(--secondary);"></i>
+                            <input type="text" id="searchInput" class="form-input pl-10"
+                                placeholder="Search customer, pet, email, or phone...">
+                        </div>
+                        <button id="mobileFiltersToggle" type="button"
+                            class="md:hidden btn-secondary px-3.5 py-2 rounded-xl text-sm flex-shrink-0 relative"
+                            aria-expanded="false">
+                            <i class="fas fa-sliders-h"></i>
+                            <span id="activeFiltersBadge"
+                                class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full text-[11px] font-bold text-white flex items-center justify-center"
+                                style="background: var(--secondary);">0</span>
+                        </button>
                     </div>
 
-                    <select id="serviceFilter" class="form-input">
-                        <option value="all">All Services</option>
-                        <option value="grooming">Pet Grooming</option>
-                        <option value="foods">Pet Foods & Accessories</option>
-                        <option value="transport">Pet Transport Services</option>
-                        <option value="cakes">Dog Cakes</option>
-                        <option value="stud">Stud & Shooter Services</option>
-                        <option value="boarding">Pet Hotel & Boarding</option>
-                    </select>
+                    <!-- Collapsible on mobile, always visible on md+ -->
+                    <div id="extraFiltersWrap" class="hidden md:contents space-y-2 md:space-y-0">
+                        <select id="serviceFilter" class="form-input">
+                            <option value="all">All Services</option>
+                            <option value="grooming">Pet Grooming</option>
+                            <option value="foods">Pet Foods & Accessories</option>
+                            <option value="transport">Pet Transport Services</option>
+                            <option value="cakes">Dog Cakes</option>
+                            <option value="stud">Stud & Shooter Services</option>
+                            <option value="boarding">Pet Hotel & Boarding</option>
+                        </select>
 
-                    <div class="flex gap-2">
-                        <input type="date" id="dateFilter" class="form-input">
-                        <button id="clearDateBtn" type="button" class="btn-secondary text-xs px-3 py-2"
-                            title="Clear date filter">
-                            <i class="fas fa-times"></i>
-                        </button>
+                        <div class="flex gap-2">
+                            <input type="date" id="dateFilter" class="form-input">
+                            <button id="clearDateBtn" type="button" class="btn-secondary text-xs px-3.5 py-2 rounded-xl"
+                                title="Clear date filter">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Appointments Table / Cards -->
-            <section class="glass-effect overflow-hidden">
-                <div id="appointmentsLoading" class="p-12 text-center">
+            <!-- Appointments States & Desktop Table -->
+            <section id="appointmentsContainer" class="space-y-3">
+                <div id="appointmentsLoading" class="glass-effect p-12 text-center">
                     <i class="fas fa-spinner fa-spin text-3xl mb-3" style="color: var(--primary);"></i>
                     <p class="text-sm" style="color: var(--secondary);">Loading appointments...</p>
                 </div>
 
-                <div id="appointmentsEmpty" class="hidden p-12 text-center">
+                <div id="appointmentsEmpty" class="hidden glass-effect p-12 text-center">
                     <i class="fas fa-calendar-times text-4xl mb-3" style="color: var(--primary);"></i>
                     <h3 class="text-lg font-bold mb-1">No Appointments Found</h3>
                     <p class="text-sm" style="color: var(--secondary);">Try adjusting your search or filter criteria.</p>
                 </div>
 
                 <!-- Desktop Table -->
-                <div id="desktopTableWrap" class="hidden md:block overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b" style="border-color: var(--accent); background: rgba(232, 212, 196, 0.25);">
-                                <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Schedule</th>
-                                <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Customer</th>
-                                <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Pet</th>
-                                <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Service</th>
-                                <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Status</th>
-                                <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider text-right" style="color: var(--secondary);">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="appointmentsTableBody" class="divide-y" style="border-color: var(--accent);"></tbody>
-                    </table>
+                <div id="desktopTableWrap" class="hidden md:block glass-effect overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b" style="border-color: var(--accent); background: rgba(232, 212, 196, 0.25);">
+                                    <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Schedule</th>
+                                    <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Customer</th>
+                                    <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Pet</th>
+                                    <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Service</th>
+                                    <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider" style="color: var(--secondary);">Status</th>
+                                    <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider text-right" style="color: var(--secondary);">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsTableBody" class="divide-y" style="border-color: var(--accent);"></tbody>
+                        </table>
+                    </div>
                 </div>
 
-                <!-- Mobile Cards -->
-                <div id="mobileCardsWrap" class="md:hidden divide-y" style="border-color: var(--accent);"></div>
+                <!-- Mobile Cards (each card is its own rounded glass-effect card) -->
+                <div id="mobileCardsWrap" class="md:hidden space-y-3"></div>
             </section>
         </main>
     </div>
 
-    <!-- Notes / Details Modal -->
-    <div id="notesModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4"
+    <!-- Notes / Details Modal (Bottom-sheet on mobile) -->
+    <div id="notesModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4"
         style="background-color: rgba(0, 0, 0, 0.5);">
-        <div class="w-full max-w-lg rounded-2xl p-6 sm:p-8 shadow-2xl relative" style="background: var(--light-bg);">
+        <div class="w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            style="background: var(--light-bg);">
             <button onclick="closeNotesModal()"
-                class="absolute top-4 right-5 text-2xl font-bold cursor-pointer leading-none">&times;</button>
-            <h2 class="text-2xl font-bold mb-4 gradient-text">Appointment Details</h2>
+                class="absolute top-4 right-5 text-2xl font-bold cursor-pointer leading-none w-9 h-9 flex items-center justify-center">&times;</button>
+            <h2 class="text-xl sm:text-2xl font-bold mb-4 gradient-text">Appointment Details</h2>
 
             <div id="modalDetailsSummary" class="p-4 rounded-xl mb-4 text-sm space-y-1.5"
                 style="background: white; border: 1px solid var(--accent);"></div>
@@ -222,9 +274,9 @@
                     <textarea id="notesTextarea" rows="3" class="form-input"
                         placeholder="Add internal grooming notes, special requests, or follow-up reminders..."></textarea>
                 </div>
-                <div class="flex justify-end gap-3">
-                    <button type="button" onclick="closeNotesModal()" class="btn-secondary text-sm py-2 px-5">Cancel</button>
-                    <button type="submit" id="saveNotesBtn" class="btn-primary text-sm py-2 px-5">
+                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
+                    <button type="button" onclick="closeNotesModal()" class="btn-secondary text-sm py-2.5 px-5 w-full sm:w-auto">Cancel</button>
+                    <button type="submit" id="saveNotesBtn" class="btn-primary text-sm py-2.5 px-5 w-full sm:w-auto">
                         <i class="fas fa-save mr-1.5"></i> Save Notes
                     </button>
                 </div>
@@ -232,10 +284,11 @@
         </div>
     </div>
 
-    <!-- Delete Confirmation Modal -->
-    <div id="deleteModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4"
+    <!-- Delete Confirmation Modal (Bottom-sheet on mobile) -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4"
         style="background-color: rgba(0, 0, 0, 0.5);">
-        <div class="w-full max-w-sm rounded-2xl p-6 shadow-2xl relative text-center" style="background: var(--light-bg);">
+        <div class="w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl relative text-center"
+            style="background: var(--light-bg);">
             <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-red-100 flex items-center justify-center">
                 <i class="fas fa-trash-alt text-xl text-red-600"></i>
             </div>
@@ -244,10 +297,10 @@
                 This action cannot be undone. Are you sure you want to remove this booking?
             </p>
             <input type="hidden" id="deleteAppointmentId">
-            <div class="flex justify-center gap-3">
-                <button type="button" onclick="closeDeleteModal()" class="btn-secondary text-sm py-2 px-5">Cancel</button>
+            <div class="flex flex-col-reverse sm:flex-row justify-center gap-2.5 sm:gap-3">
+                <button type="button" onclick="closeDeleteModal()" class="btn-secondary text-sm py-2.5 px-5 w-full sm:w-auto">Cancel</button>
                 <button type="button" id="confirmDeleteBtn"
-                    class="px-5 py-2 rounded-full text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer">
+                    class="px-5 py-2.5 rounded-full text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer w-full sm:w-auto">
                     Delete
                 </button>
             </div>

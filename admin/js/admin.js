@@ -84,6 +84,8 @@ function handleSession(session) {
         loginView.classList.add('hidden');
         dashboardView.classList.remove('hidden');
         adminEmailLabel.textContent = session.user.email;
+        const mobileEmail = document.getElementById('mobileAdminEmailLabel');
+        if (mobileEmail) mobileEmail.textContent = session.user.email;
         loadAppointments();
         subscribeToRealtime();
     } else {
@@ -201,17 +203,18 @@ function getFilteredAppointments() {
     });
 }
 
-function buildActionButtons(item) {
+function buildActionButtons(item, isMobile = false) {
+    const pad = isMobile ? 'px-3 py-2 min-h-[40px]' : 'px-2.5 py-1.5';
     const buttons = [];
     if (item.status === 'pending') {
-        buttons.push(`<button onclick="updateStatus('${item.id}', 'confirmed')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition cursor-pointer" title="Confirm"><i class="fas fa-check mr-1"></i>Confirm</button>`);
+        buttons.push(`<button onclick="updateStatus('${item.id}', 'confirmed')" class="${pad} rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition cursor-pointer" title="Confirm"><i class="fas fa-check mr-1"></i>Confirm</button>`);
     }
     if (item.status === 'pending' || item.status === 'confirmed') {
-        buttons.push(`<button onclick="updateStatus('${item.id}', 'completed')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer" title="Complete"><i class="fas fa-check-double mr-1"></i>Done</button>`);
-        buttons.push(`<button onclick="updateStatus('${item.id}', 'cancelled')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer" title="Cancel"><i class="fas fa-ban"></i></button>`);
+        buttons.push(`<button onclick="updateStatus('${item.id}', 'completed')" class="${pad} rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition cursor-pointer" title="Complete"><i class="fas fa-check-double mr-1"></i>Done</button>`);
+        buttons.push(`<button onclick="updateStatus('${item.id}', 'cancelled')" class="${pad} rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 transition cursor-pointer" title="Cancel"><i class="fas fa-ban${isMobile ? ' mr-1' : ''}"></i>${isMobile ? 'Cancel' : ''}</button>`);
     }
-    buttons.push(`<button onclick="openNotesModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition cursor-pointer" title="Details & Notes"><i class="fas fa-sticky-note"></i></button>`);
-    buttons.push(`<button onclick="openDeleteModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer" title="Delete"><i class="fas fa-trash-alt"></i></button>`);
+    buttons.push(`<button onclick="openNotesModal('${item.id}')" class="${pad} rounded-xl text-xs font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition cursor-pointer" title="Details & Notes"><i class="fas fa-sticky-note${isMobile ? ' mr-1' : ''}"></i>${isMobile ? 'Notes' : ''}</button>`);
+    buttons.push(`<button onclick="openDeleteModal('${item.id}')" class="${pad} rounded-xl text-xs font-semibold bg-red-50 text-red-700 hover:bg-red-100 transition cursor-pointer" title="Delete"><i class="fas fa-trash-alt"></i></button>`);
     return buttons.join('');
 }
 
@@ -269,33 +272,45 @@ function renderAppointments() {
         `;
     }).join('');
 
-    // Mobile Cards
+    // Mobile Cards (separate rounded glass-effect cards with tap-to-call/email)
     mobileCardsWrap.innerHTML = filtered.map(item => {
         const petIcon = item.pet_type === 'cat' ? 'fa-cat' : 'fa-dog';
         const serviceLabel = SERVICE_LABELS[item.service] || item.service;
         const timeLabel = TIME_LABELS[item.time_slot] || item.time_slot;
+        const hasNotes = item.admin_notes && item.admin_notes.trim().length > 0;
+        const telHref = `tel:${encodeURIComponent(item.customer_phone || '')}`;
+        const mailHref = `mailto:${encodeURIComponent(item.customer_email || '')}`;
 
         return `
-            <div class="p-4 space-y-3 bg-white/40">
+            <div class="glass-effect p-4 space-y-3">
                 <div class="flex items-start justify-between gap-2">
-                    <div>
-                        <div class="font-bold text-base">${escapeHtml(item.customer_name)}</div>
-                        <div class="text-xs" style="color: var(--secondary);">
-                            ${escapeHtml(formatDate(item.appointment_date))} • ${escapeHtml(timeLabel)}
+                    <div class="min-w-0">
+                        <div class="font-bold text-base truncate">${escapeHtml(item.customer_name)}</div>
+                        <div class="text-xs font-medium mt-0.5" style="color: var(--secondary);">
+                            <i class="fas fa-calendar-day mr-1" style="color: var(--primary);"></i>${escapeHtml(formatDate(item.appointment_date))} • ${escapeHtml(timeLabel)}
                         </div>
                     </div>
-                    <span class="status-badge status-${escapeHtml(item.status)}">${escapeHtml(item.status)}</span>
+                    <span class="status-badge status-${escapeHtml(item.status)} flex-shrink-0">${escapeHtml(item.status)}</span>
                 </div>
-                <div class="text-sm space-y-1">
-                    <div><i class="fas ${petIcon} mr-1.5" style="color: var(--primary);"></i><strong>${escapeHtml(item.pet_name)}</strong> (${escapeHtml(item.pet_type)})</div>
+
+                <div class="text-sm space-y-1.5 pt-1 border-t" style="border-color: var(--accent);">
+                    <div class="flex items-center justify-between gap-2">
+                        <span><i class="fas ${petIcon} mr-1.5" style="color: var(--primary);"></i><strong>${escapeHtml(item.pet_name)}</strong> <span class="capitalize text-xs" style="color: var(--secondary);">(${escapeHtml(item.pet_type)})</span></span>
+                        ${hasNotes ? '<span class="text-xs font-medium text-amber-700"><i class="fas fa-sticky-note mr-1"></i>Notes</span>' : ''}
+                    </div>
                     <div><i class="fas fa-spa mr-1.5" style="color: var(--primary);"></i>${escapeHtml(serviceLabel)}</div>
-                    <div class="text-xs" style="color: var(--secondary);">
-                        <i class="fas fa-phone mr-1"></i>${escapeHtml(item.customer_phone)} &nbsp;|&nbsp;
-                        <i class="fas fa-envelope mr-1"></i>${escapeHtml(item.customer_email)}
+                    <div class="flex flex-wrap gap-3 text-xs pt-0.5">
+                        <a href="${telHref}" class="inline-flex items-center gap-1 font-medium underline decoration-dotted" style="color: var(--secondary);">
+                            <i class="fas fa-phone" style="color: var(--primary);"></i>${escapeHtml(item.customer_phone)}
+                        </a>
+                        <a href="${mailHref}" class="inline-flex items-center gap-1 font-medium underline decoration-dotted truncate max-w-full" style="color: var(--secondary);">
+                            <i class="fas fa-envelope" style="color: var(--primary);"></i>${escapeHtml(item.customer_email)}
+                        </a>
                     </div>
                 </div>
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${buildActionButtons(item)}
+
+                <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--accent);">
+                    ${buildActionButtons(item, true)}
                 </div>
             </div>
         `;
@@ -397,21 +412,79 @@ document.getElementById('confirmDeleteBtn').addEventListener('click', async () =
     showToast('Appointment deleted.');
 });
 
+function setStatusFilter(status) {
+    activeStatusFilter = status;
+    document.querySelectorAll('.filter-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.status === status);
+    });
+    renderAppointments();
+}
+
+function updateActiveFiltersBadge() {
+    const badge = document.getElementById('activeFiltersBadge');
+    if (!badge) return;
+    let count = 0;
+    if (serviceFilter.value !== 'all') count++;
+    if (dateFilter.value) count++;
+    badge.textContent = count;
+    badge.classList.toggle('hidden', count === 0);
+}
+
 // Filter Listeners
 document.getElementById('statusFilters').addEventListener('click', (e) => {
     const pill = e.target.closest('.filter-pill');
     if (!pill) return;
-    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    activeStatusFilter = pill.dataset.status;
-    renderAppointments();
+    setStatusFilter(pill.dataset.status);
 });
 
+// Clickable KPI quick-filters
+document.querySelectorAll('.kpi-card[data-kpi-status]').forEach(card => {
+    card.addEventListener('click', () => setStatusFilter(card.dataset.kpiStatus));
+});
+
+// Mobile menu & collapsible filters
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+}
+
+const mobileRefreshBtn = document.getElementById('mobileRefreshBtn');
+if (mobileRefreshBtn) {
+    mobileRefreshBtn.addEventListener('click', () => {
+        loadAppointments();
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+    });
+}
+
+const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+if (mobileLogoutBtn) {
+    mobileLogoutBtn.addEventListener('click', async () => {
+        await window.supabaseClient.auth.signOut();
+    });
+}
+
+const mobileFiltersToggle = document.getElementById('mobileFiltersToggle');
+const extraFiltersWrap = document.getElementById('extraFiltersWrap');
+if (mobileFiltersToggle && extraFiltersWrap) {
+    mobileFiltersToggle.addEventListener('click', () => {
+        const isHidden = extraFiltersWrap.classList.toggle('hidden');
+        mobileFiltersToggle.setAttribute('aria-expanded', String(!isHidden));
+    });
+}
+
 searchInput.addEventListener('input', renderAppointments);
-serviceFilter.addEventListener('change', renderAppointments);
-dateFilter.addEventListener('change', renderAppointments);
+serviceFilter.addEventListener('change', () => {
+    updateActiveFiltersBadge();
+    renderAppointments();
+});
+dateFilter.addEventListener('change', () => {
+    updateActiveFiltersBadge();
+    renderAppointments();
+});
 clearDateBtn.addEventListener('click', () => {
     dateFilter.value = '';
+    updateActiveFiltersBadge();
     renderAppointments();
 });
 refreshBtn.addEventListener('click', loadAppointments);
