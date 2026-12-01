@@ -213,6 +213,57 @@ nav.admin-nav {
     }
 }
 
+/* Mobile Swipe Cards */
+.swipe-card-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.swipe-actions-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+.swipe-tray-left,
+.swipe-tray-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0 22px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.swipe-tray-left {
+    color: #065F46;
+}
+
+.swipe-tray-right {
+    color: #991B1B;
+    margin-left: auto;
+}
+
+.swipe-card-fg {
+    position: relative;
+    z-index: 2;
+    touch-action: pan-y;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.swipe-card-fg.swiping {
+    transition: none;
+}
+
 .toast.show {
     transform: translateY(0);
     opacity: 1;
