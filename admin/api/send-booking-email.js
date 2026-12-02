@@ -55,12 +55,6 @@ async function verifyAdminToken(authHeader) {
     return res.ok;
 }
 
-const BRAND_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" style="display:block;margin:0 auto;">
-  <path fill="#D4A574" d="M32 10c-4.5 6.2-7.5 12.2-7.5 17.8 0 3.2 1.8 5.9 4.5 7.4 1.1-2.5 2-4.8 3-7.2 1 2.4 1.9 4.7 3 7.2 2.7-1.5 4.5-4.2 4.5-7.4C39.5 22.2 36.5 16.2 32 10z"/>
-  <path fill="#D4A574" d="M8 26c0 14.5 10.5 24 24 24 1.5 0 2.9-.2 4.3-.5C26.5 46.5 19.5 38.2 19.5 28c0-.7 0-1.4.1-2H8z"/>
-  <path fill="#D4A574" d="M56 26H44.4c.1.6.1 1.3.1 2 0 10.2-7 18.5-16.8 21.5 1.4.3 2.8.5 4.3.5 13.5 0 24-9.5 24-24z"/>
-</svg>`;
-
 function buildEmailContent(appointment, status) {
     const customerName = appointment.customer_name || 'Valued Client';
     const petName = appointment.pet_name || 'your pet';
@@ -73,7 +67,7 @@ function buildEmailContent(appointment, status) {
 
     const templates = {
         confirmed: {
-            subject: `Appointment Confirmation: ${service} for ${petName} — BATHE Ń BARK`,
+            subject: `Appointment Confirmation: ${service} for ${petName} - Bathe N Bark`,
             preheader: `Your ${service} appointment for ${petName} on ${schedule} is confirmed.`,
             statusLabel: 'Confirmed',
             badgeBg: '#EBF5EE',
@@ -82,7 +76,7 @@ function buildEmailContent(appointment, status) {
             intro: `Dear ${escapeHtml(customerName)},<br/><br/>We are pleased to confirm your upcoming appointment for <strong>${escapeHtml(petName)}</strong>. Please review your booking details below.`
         },
         cancelled: {
-            subject: `Appointment Update: ${service} for ${petName} — BATHE Ń BARK`,
+            subject: `Appointment Update: ${service} for ${petName} - Bathe N Bark`,
             preheader: `Your ${service} appointment for ${petName} on ${schedule} has been cancelled.`,
             statusLabel: 'Cancelled',
             badgeBg: '#FDF2F2',
@@ -91,13 +85,13 @@ function buildEmailContent(appointment, status) {
             intro: `Dear ${escapeHtml(customerName)},<br/><br/>We regret to inform you that your appointment for <strong>${escapeHtml(petName)}</strong> has been cancelled. Please see the details below or reply to this email to reschedule.`
         },
         completed: {
-            subject: `Appointment Completed: ${service} for ${petName} — BATHE Ń BARK`,
-            preheader: `Thank you for visiting BATHE Ń BARK with ${petName}.`,
+            subject: `Appointment Completed: ${service} for ${petName} - Bathe N Bark`,
+            preheader: `Thank you for visiting Bathe N Bark with ${petName}.`,
             statusLabel: 'Completed',
             badgeBg: '#F4EDE4',
             badgeText: '#8B7355',
             heading: 'Thank You for Visiting Us',
-            intro: `Dear ${escapeHtml(customerName)},<br/><br/>Your appointment for <strong>${escapeHtml(petName)}</strong> has been completed. Thank you for trusting BATHE Ń BARK with your pet's care.`
+            intro: `Dear ${escapeHtml(customerName)},<br/><br/>Your appointment for <strong>${escapeHtml(petName)}</strong> has been completed. Thank you for trusting Bathe N Bark with your pet's care.`
         }
     };
 
@@ -130,9 +124,8 @@ function buildEmailContent(appointment, status) {
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px;background-color:#FFFFFF;border:1px solid #E8D4C4;border-radius:16px;overflow:hidden;">
                     <tr>
                         <td style="background-color:#3D2817;padding:24px;text-align:center;">
-                            ${BRAND_SVG}
-                            <div style="margin-top:8px;font-size:20px;font-weight:700;letter-spacing:1.5px;color:#D4A574;">BATHE Ń BARK</div>
-                            <div style="font-size:12px;color:#E8D4C4;margin-top:2px;">Pet Grooming &amp; Care Services</div>
+                            <div style="font-size:20px;font-weight:700;letter-spacing:1.5px;color:#D4A574;">BATHE Ń BARK</div>
+                            <div style="font-size:12px;color:#E8D4C4;margin-top:4px;">Pet Grooming &amp; Care Services</div>
                         </td>
                     </tr>
                     <tr>
@@ -235,7 +228,9 @@ module.exports = async function handler(req, res) {
 
     try {
         const transporter = nodemailer.createTransport({
-            service: 'gmail',
+            host: 'smtp.gmail.com',
+            port: 465,
+            secure: true,
             auth: {
                 user: EMAIL,
                 pass: APP_PASSWORD
@@ -243,12 +238,15 @@ module.exports = async function handler(req, res) {
         });
 
         await transporter.sendMail({
-            from: `"BATHE Ń BARK" <${EMAIL}>`,
+            from: `"Bathe N Bark" <${EMAIL}>`,
             replyTo: EMAIL,
             to: appointment.customer_email,
             subject: emailContent.subject,
             text: emailContent.text,
-            html: emailContent.html
+            html: emailContent.html,
+            headers: {
+                'X-Entity-Ref-ID': String(appointment.id || Date.now())
+            }
         });
 
         return res.status(200).json({ ok: true });
